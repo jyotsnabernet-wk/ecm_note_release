@@ -1,0 +1,113 @@
+<div class="mceContentBody aui-theme-default wiki-content fullsize">
+    <p>
+      Sent on<strong> <time datetime="2026-11-30" />&nbsp;</strong>
+    </p>
+    <h2><strong>Release Notification</strong></h2>
+    <h3>Consumption data, pipeline targets, FedRAMP Wdesk Classic cutover, forecast history, bookings comparison, Semantic Views, Zendesk Knowledge</h3>
+    <h3><strong>What is happening</strong></h3>
+    <p>This week's DnA release covers the following Analytics Engineering stories.</p>
+    <ul>
+      <li data-uuid="f71b61ca-d324-49c6-9855-2eb8217ff162">
+        <strong>Consumption — hourly AI, MCP &amp; API usage data</strong>
+        <ul>
+          <li data-uuid="e9e1f288-0cb0-4f38-8c46-098edccc527e">
+            Work is underway to make hourly workspace AI, MCP, and API consumption data available in BT Snowflake.
+          </li>
+          <li data-uuid="7e15c803-8790-4d1e-9df2-ba4f28b3603a">
+            The goal is to give Product clearer visibility into current consumption as it explores whether usage should inform Workiva's value-based pricing, particularly as AI capabilities grow.
+          </li>
+          <li data-uuid="c6b3379c-c321-426a-b693-f56d86bb9ea7">
+            This is the highest-priority DnA request from the business stakeholder who asked for the visibility. (<a href="https://jira.atl.workiva.net/browse/DNA-6789">DNA-6789</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="dbec3e1d-a837-4349-a21c-7b3419ee89cc">
+        <strong>GTM — FY26 pipeline generation targets and forecast history</strong>
+        <ul>
+          <li data-uuid="c8d51cc8-3ed6-4fe7-ba4e-ef1781422816">
+            FY26 pipeline generation targets are being ingested from a permanent, maintained Google Sheet into Snowflake so pipeline results can be compared with targets in reusable, governed models.
+          </li>
+          <li data-uuid="73b2c6ea-2c43-46be-bf35-fb761040376c">
+            The <u><strong>FCT_FORECAST_HISTORY</strong></u> refresh cadence is being changed from weekly on Mondays to Wednesday and Thursday at 5pm Central Time, so Sales inputs entered in Xactly are captured promptly. Account Owner fields are also being added.
+          </li>
+          <li data-uuid="19c24d78-e99a-41ee-bea8-0c2ffc58e234">
+            A set of models is also being built to compare reported <u><strong>obt_bookings</strong></u> numbers against current values, replacing manual row-by-row comparisons. (<a href="https://jira.atl.workiva.net/browse/DNA-6860">DNA-6860</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6346">DNA-6346</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6463">DNA-6463</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="16a2d37a-6d3d-413e-b6af-e630fe68c236">
+        <strong>FedRAMP — Wdesk Classic production cutover</strong>
+        <ul>
+          <li data-uuid="7cadfb54-81cd-4bae-bdc2-0854fb1fb637">
+            Wdesk Classic table references in dbt are being directly replaced across Parts 2, 3, 4, and 5 of the production cutover. Each part is validated with basic compile-focused QA in a personal SILVER_TEST schema before PR review.
+          </li>
+          <li data-uuid="13842458-c724-49fd-9c1f-4084b34079bc">
+            Timestamps in the <u><strong>WDESK_CLASSIC_ACCOUNT_LICENSE_HISTORY</strong></u>, <u><strong>WDESK_CLASSIC_ACCOUNT_LICENSE</strong></u>, <u><strong>WDESK_CLASSIC_ACCOUNT_PREFERENCE</strong></u>, <u><strong>WDESK_CLASSIC_ACCOUNT</strong></u>, and <u><strong>WDESK_CLASSIC_DOCUMENT</strong></u> models are being corrected to use <strong>UTC</strong>.
+          </li>
+          <li data-uuid="90e07ece-af7b-43c1-b6a5-04a3522f4e73">
+            Overlord sources are also being classified as standardized or custom, with FedRAMP-regulated sources flagged to drive the migration wave plan. (<a href="https://jira.atl.workiva.net/browse/DNA-6845">DNA-6845</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6437">DNA-6437</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6579">DNA-6579</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6580">DNA-6580</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6581">DNA-6581</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6053">DNA-6053</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="bc6ea6ba-784a-4af8-a57f-c869689b914e">
+        <strong>Platform &amp; analytics enablement — Semantic Views, Fivetran, Zendesk, workforce</strong>
+        <ul>
+          <li data-uuid="02f48aaf-5cbd-46e7-b197-db1cd78600fc">
+            Signals &amp; Actions are being defined for the <u><strong>sv_support_ticket</strong></u> Semantic View for use with Snowflake Cortex Analyst.
+          </li>
+          <li data-uuid="ba763bc1-dcfa-4e4e-ba3f-d5c9ac81ea54">
+            Current Fivetran entitlement and usage are being assessed, including licensed connectors, spare capacity, and the MAR per-connector cost model.
+          </li>
+          <li data-uuid="e9ba6f83-4b30-4019-9159-ea14fcb8cd7b">
+            Zendesk article ingestion is being extended to include engagement fields (views, comments, subscriptions, upvotes) for the DX team, and a new version of <u><strong>dim_worker</strong></u> is being investigated to add headcount metrics. (<a href="https://jira.atl.workiva.net/browse/DNA-6249">DNA-6249</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6056">DNA-6056</a> / <a href="https://jira.atl.workiva.net/browse/DNA-5171">DNA-5171</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6785">DNA-6785</a>)
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h3><strong>Why it is happening</strong></h3>
+    <p><strong>Business visibility &amp; reporting</strong></p>
+    <ul>
+      <li data-uuid="e1862fe7-99b1-4685-a3cf-ccac67ed0446">Consumption, pipeline target, forecast, and bookings work gives Product, Sales, and Finance governed, comparable data for pricing and pipeline decisions.</li>
+      <li data-uuid="88894fbf-5b08-4247-a640-226ec9531f2c">Bookings comparison models make it easier to explain differences between reported and current figures.</li>
+    </ul>
+    <p><strong>Platform readiness &amp; compliance</strong></p>
+    <ul>
+      <li data-uuid="806a9adb-983e-48c0-8fdf-7bf70a7bdfa9">The FedRAMP cutover and source classification work keeps models consistent, UTC-aligned, and ready for regulated-data handling.</li>
+      <li data-uuid="df77fa77-3b9a-431e-a623-3866fdbcd489">Semantic View, Fivetran, Zendesk, and headcount work improves self-service analytics and use of existing tooling.</li>
+    </ul>
+    <h3><strong>When it will happen</strong></h3>
+    <p>Deploy on <time datetime="2026-12-02" /></p>
+    <p>Consumers relying on any changed columns should validate and update downstream references within 30 days of the deploy (2026-12-02).</p>
+    <h3><strong>Downstream impact</strong></h3>
+    <ul>
+      <li data-uuid="dd1282aa-b67a-4030-8d2d-e05b9bc17b5e">Forecast reporting built on <u><strong>FCT_FORECAST_HISTORY</strong></u> will see a new refresh schedule and additional Account Owner fields.</li>
+      <li data-uuid="f22c1001-7b54-4874-86bc-8a6e3f18806f">Bookings reporting that uses <u><strong>obt_bookings</strong></u> will gain comparison models for point-in-time versus current values.</li>
+      <li data-uuid="779c42a9-fd56-4fb4-9c65-c2b8e5d72d6e">Wdesk Classic models, including <u><strong>WDESK_CLASSIC_ACCOUNT</strong></u> and <u><strong>WDESK_CLASSIC_DOCUMENT</strong></u>, will return UTC timestamps, and downstream models will be repointed during the cutover.</li>
+      <li data-uuid="4a152ae7-fc71-4cdc-93f0-6d445f6d3647">The Zendesk article table will gain engagement fields, and the <u><strong>sv_support_ticket</strong></u> Semantic View will gain Signals &amp; Actions for Cortex Analyst.</li>
+    </ul>
+    <h3><strong>Recommended actions</strong></h3>
+    <p>Verify — Wdesk Classic dashboards and models show UTC timestamps and still compile or run after the cutover changes.</p>
+    <p>Verify — Forecast consumers confirm the new <u><strong>FCT_FORECAST_HISTORY</strong></u> Wednesday/Thursday refresh and Account Owner fields meet their needs.</p>
+    <h3><strong>Links</strong></h3>
+    <ul>
+    <li data-uuid="bc18a49e-6e13-406c-8cc7-17c8a360ed5c"><a href="https://jira.atl.workiva.net/browse/DNA-5171">DNA-5171</a> — Ingest Zendesk Knowledge: Knowledge Base engagement fields</li>
+    <li data-uuid="2dde57a1-679f-4521-ae5e-da5013ddaa82"><a href="https://jira.atl.workiva.net/browse/DNA-6053">DNA-6053</a> — Classify all sources: standardized vs custom &amp; flag FedRAMP</li>
+    <li data-uuid="54bc75da-a098-4e0c-a5b0-312eca442d65"><a href="https://jira.atl.workiva.net/browse/DNA-6056">DNA-6056</a> — Assess current Fivetran entitlement &amp; usage</li>
+    <li data-uuid="80147931-d5f6-4e41-b969-52881bdb3dd4"><a href="https://jira.atl.workiva.net/browse/DNA-6249">DNA-6249</a> — Support Semantic View: Signals &amp; Actions</li>
+    <li data-uuid="015f9339-c773-4f6a-9573-eb66bd511bcd"><a href="https://jira.atl.workiva.net/browse/DNA-6346">DNA-6346</a> — Change FCT_FORECAST_HISTORY refresh cadence and add Account Owner field</li>
+    <li data-uuid="41aeae13-b288-43d7-92ed-d91826fdfc88"><a href="https://jira.atl.workiva.net/browse/DNA-6437">DNA-6437</a> — FedRAMP | Prod CutOver WDesk Classic Part 2</li>
+    <li data-uuid="48577580-7bcc-4d89-944a-14c075a4ddd6"><a href="https://jira.atl.workiva.net/browse/DNA-6463">DNA-6463</a> — Models to compare Bookings</li>
+    <li data-uuid="1d2bee1a-493e-488e-b3d7-6c05f22eafd3"><a href="https://jira.atl.workiva.net/browse/DNA-6579">DNA-6579</a> — FedRAMP | Prod CutOver WDesk Classic Part 3</li>
+    <li data-uuid="bf394365-3100-4e6c-b161-64845ae5e46e"><a href="https://jira.atl.workiva.net/browse/DNA-6580">DNA-6580</a> — FedRAMP | Prod CutOver WDesk Classic Part 4</li>
+    <li data-uuid="5e19f249-e688-48f5-bbf5-8d965be195af"><a href="https://jira.atl.workiva.net/browse/DNA-6581">DNA-6581</a> — FedRAMP | Prod CutOver WDesk Classic Part 5</li>
+    <li data-uuid="de7b3308-3305-4d35-9e7d-8a6802accfbd"><a href="https://jira.atl.workiva.net/browse/DNA-6785">DNA-6785</a> — PnC - Investigate dim_worker usage</li>
+    <li data-uuid="d352a28d-dd44-4e73-9622-267468c7af3f"><a href="https://jira.atl.workiva.net/browse/DNA-6789">DNA-6789</a> — Enable hourly workspace AI, MCP, and API consumption data in BT Snowflake</li>
+    <li data-uuid="2d82acbf-dc61-4825-9a1e-f4de097170fd"><a href="https://jira.atl.workiva.net/browse/DNA-6845">DNA-6845</a> — FedRAMP | correct Wdesk Classic Prod cutover pt 1 timestamps format</li>
+    <li data-uuid="f59bae01-bacf-4650-9155-1d433dfa2f81"><a href="https://jira.atl.workiva.net/browse/DNA-6860">DNA-6860</a> — Ingest FY26 Pipeline Generation Targets from Google Sheets into Snowflake</li>
+    </ul>
+    <h3><strong>Contact</strong></h3>
+    <ul>
+      <li data-uuid="57af7924-3786-4df5-b7b2-243aa86e07ae">DnA — post questions in <a href="https://workiva.enterprise.slack.com/archives/CDWRCLFPE">#support-data-services</a></li>
+    </ul>
+    <p><br /></p>
+  </div>
