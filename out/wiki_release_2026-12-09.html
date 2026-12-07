@@ -1,0 +1,126 @@
+<div class="mceContentBody aui-theme-default wiki-content fullsize">
+    <p>
+      Sent on<strong> <time datetime="2026-12-07" />&nbsp;</strong>
+    </p>
+    <h2><strong>Release Notification</strong></h2>
+    <h3>MDM access scope, FedRAMP Iceberg linkage, product usage events, partner SCD2 fixes, ABM and absences</h3>
+    <h3><strong>What is happening</strong></h3>
+    <p>This week's DnA release covers the following Analytics Engineering stories.</p>
+    <ul>
+      <li data-uuid="22a09f90-bb9c-42e8-95eb-941d6dd4b0d6">
+        <strong>MDM — worker identity and access scope</strong>
+        <ul>
+          <li data-uuid="dc4988c6-17c8-45bf-884d-4c5af40f15ce">
+            Delivered the validated worker identity and active Workday reporting hierarchy models in the new <strong>models/mdm/</strong> folder, including <u><strong>mdm_person_current</strong></u> and <u><strong>mdm_identity_validated</strong></u>. These populate the <strong>WORKER</strong> scope (<strong>WD_SELF</strong> and <strong>WD_DESCENDANT</strong>) of <u><strong>ACCESS_SCOPE_MASTER</strong></u>.
+          </li>
+          <li data-uuid="af32d89f-7a45-4577-814d-78c679c539a3">
+            Work continues on Salesforce account and recursive territory coverage models with AS-WAS effective dating, which will be consolidated into the incremental SCD2 <u><strong>ACCESS_SCOPE_MASTER</strong></u> table in the MDM schema.
+          </li>
+          <li data-uuid="afc07e5a-7bdd-4b4f-bc6e-00ac59d10675">
+            In parallel, curated Silver Gong models are being built over <strong>GONG_PROD.GONG_DATA_CLOUD</strong> to expose the 5-column bind contract required by <u><strong>RAP_GONG_VIA_ACCESS_SCOPE</strong></u>. (<a href="https://jira.atl.workiva.net/browse/DNA-6797">DNA-6797</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6799">DNA-6799</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6798">DNA-6798</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="1afb738b-87fe-40e2-9442-a7ae28844970">
+        <strong>FedRAMP — Athena to Snowflake Iceberg linkage and GES parity</strong>
+        <ul>
+          <li data-uuid="c704345b-3bd8-4b16-b96e-c2b5bae15368">
+            Linked the dbt Athena and dbt Snowflake projects so the DDL for Amplitude <strong>Iceberg tables</strong> runs automatically after hourly runs, using macros and config files. This removes the need to maintain table relationships manually and keeps data flowing even when the upstream Athena process fully replaces or drops a table.
+          </li>
+          <li data-uuid="9e414100-86d8-4a7a-b74a-4f7d3cc0de7e">
+            A GES parity recheck (pt. 3) is in progress to compare row counts by month between the paired Snowflake tables, noting duplicates and investigating any genuinely missing rows. (<a href="https://jira.atl.workiva.net/browse/DNA-6904">DNA-6904</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6584">DNA-6584</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="b786e165-0813-4266-86eb-950620e6f3f5">
+        <strong>Product usage — deduped user analytics events</strong>
+        <ul>
+          <li data-uuid="e1368145-f2e8-41c6-8184-8519c6f055e5">
+            <u><strong>user_analytic_events</strong></u> is now the deduplicated silver source, merging on <strong>guid</strong> and <strong>environment</strong> and keeping the latest timestamp, for both the silver views and the fact table.
+          </li>
+          <li data-uuid="17aa2917-30be-4d24-bb16-618577bcae50">
+            <u><strong>fct_user_analytics_events</strong></u> now reads from <u><strong>user_analytic_events</strong></u> instead of the lake, removing a redundant second dedupe pass while keeping the fact output columns unchanged.
+          </li>
+          <li data-uuid="999d6a08-dc8e-4786-aedd-1e502d5850be">
+            Nightly <strong>unique</strong> and <strong>not_null</strong> tests on <u><strong>fct_amplitude_events</strong></u>, <u><strong>fct_ges_events</strong></u> and <u><strong>fct_user_analytics_events</strong></u> are being scoped to the incremental window through a new <strong>product_usage_incremental_lookback_days</strong> variable (default 2), to avoid full-table scans of 40-100 minutes each. (<a href="https://jira.atl.workiva.net/browse/DNA-6861">DNA-6861</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6864">DNA-6864</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6819">DNA-6819</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="6307321f-272b-4647-b151-7a47f925fd47">
+        <strong>Partner &amp; GTM — SCD2 interval fixes and AWS partnership tracking</strong>
+        <ul>
+          <li data-uuid="9cc520e0-d84b-46b0-be8a-09f74642a9d0">
+            Fixing invalid SCD Type 2 intervals in <u><strong>dim_partner_relationships</strong></u> and <u><strong>dim_merged_partner_relationships</strong></u>, so <strong>version_start_at</strong> is always strictly earlier than <strong>version_end_at</strong> and the models pass the interval diagnostic query.
+          </li>
+          <li data-uuid="36639425-7a5f-4ad3-8edc-682490a338fe">
+            Adding AWS partnership tracking fields, including <strong>AWS_Engagement_Score__c</strong> and <strong>AWS_Purchase_Counter__c</strong>, to opportunity reporting and flowing them into the OBTs for dashboard consumption. (<a href="https://jira.atl.workiva.net/browse/DNA-5716">DNA-5716</a> / <a href="https://jira.atl.workiva.net/browse/DNA-5715">DNA-5715</a> / <a href="https://jira.atl.workiva.net/browse/DNA-5985">DNA-5985</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="05000ddd-3934-42e0-9625-5915f4003d81">
+        <strong>ABM — Propensity data ingestion</strong>
+        <ul>
+          <li data-uuid="b94bb2ce-56b3-49c4-bf09-3d13a2022588">
+            Bringing Propensity account intent and engagement data into Snowflake so ABM marketers can prioritize target accounts and measure pipeline impact.
+          </li>
+          <li data-uuid="0edd535f-2ba5-4fae-b843-8289e8c478d6">
+            The preferred path is a Snowflake data share, with a vendor push to S3 via Snowpipe as the fallback. Open questions remain on the available data and whether Propensity replaces 6sense. (<a href="https://jira.atl.workiva.net/browse/DNA-6526">DNA-6526</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="e4225f39-c8de-4c0c-9609-3eeb8d329dc2">
+        <strong>People &amp; Culture — absences fact table</strong>
+        <ul>
+          <li data-uuid="12d391a3-34fd-4892-b16c-dc34bef4708f">
+            Creating an absences fact table, because many of the headcount dimensions depend on absence information. (<a href="https://jira.atl.workiva.net/browse/DNA-6784">DNA-6784</a>)
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h3><strong>Why it is happening</strong></h3>
+    <p><strong>Security &amp; platform reliability</strong></p>
+    <ul>
+      <li data-uuid="13056121-b340-400c-abc5-bcb06986bc7d">Access scope models need validated worker identity and hierarchy so row-level security can be tied to the actual viewer.</li>
+      <li data-uuid="64e83944-ddbc-4cbd-b34d-8477b9ccaee8">Linking the Athena and Snowflake dbt projects prevents Iceberg table breakage after full table replacements, and removes manual maintenance.</li>
+    </ul>
+    <p><strong>Data quality &amp; efficiency</strong></p>
+    <ul>
+      <li data-uuid="d86cfa27-e052-477b-af4f-ecde00ca7c78">Deduplicating once at the silver layer removes redundant passes over the same rows and gives the fact and views a consistent grain.</li>
+      <li data-uuid="64117d7f-36c3-4044-916c-5063d92c4c8b">Scoping nightly tests to the incremental window cuts long-running full-table scans while still catching duplicate keys in new batches.</li>
+      <li data-uuid="d401eab1-13ce-4a65-a228-6c099909b5f1">Fixing SCD2 intervals and adding AWS and absence data supports accurate partner, pipeline and headcount reporting.</li>
+    </ul>
+    <h3><strong>When it will happen</strong></h3>
+    <p>Deploy on <time datetime="2026-12-09" /></p>
+    <p>Consumers relying on any changed columns should validate and update downstream references within 30 days of the deploy (2026-12-09).</p>
+    <h3><strong>Downstream impact</strong></h3>
+    <ul>
+      <li data-uuid="46c9d6a1-d901-4584-95b8-010a9b5c8169">MDM access scope: <u><strong>mdm_person_current</strong></u>, <u><strong>mdm_identity_validated</strong></u> and <u><strong>ACCESS_SCOPE_MASTER</strong></u> in the MDM schema, plus the Gong policy <u><strong>RAP_GONG_VIA_ACCESS_SCOPE</strong></u>, as models are completed.</li>
+      <li data-uuid="5b69565d-fb0b-4df9-9288-f58cf6a63e42">Product usage: <u><strong>user_analytic_events</strong></u>, the silver views built on it, <u><strong>fct_user_analytics_events</strong></u>, <u><strong>fct_amplitude_events</strong></u> and <u><strong>fct_ges_events</strong></u> may show changes in row counts due to deduplication on <strong>guid</strong> and <strong>environment</strong>.</li>
+      <li data-uuid="b8b282c8-036f-43f5-9f86-48e453070e78">Partner reporting: <u><strong>dim_partner_relationships</strong></u> and <u><strong>dim_merged_partner_relationships</strong></u> will have corrected SCD2 intervals once their fixes ship.</li>
+      <li data-uuid="8ac841b9-da2d-44a9-a634-79809f1305de">Opportunity reporting and OBTs will receive the new AWS partnership fields for dashboard use.</li>
+    </ul>
+    <h3><strong>Recommended actions</strong></h3>
+    <p>Verify — <u><strong>fct_user_analytics_events</strong></u> row counts and key columns (<strong>event_key</strong>, <strong>event_timestamp</strong>, <strong>environment</strong>) match expectations after the switch to <u><strong>user_analytic_events</strong></u>.</p>
+    <p>Verify — Amplitude Iceberg tables in Snowflake continue to refresh after the next hourly Athena run.</p>
+    <h3><strong>Links</strong></h3>
+    <ul>
+    <li data-uuid="9817c2fa-1b52-4085-888b-80583a183232"><a href="https://jira.atl.workiva.net/browse/DNA-5715">DNA-5715</a> — Fix dim_merged_partner_relationships intervals</li>
+    <li data-uuid="cbdb10e5-0a96-40d7-a62a-01a0696ffb6b"><a href="https://jira.atl.workiva.net/browse/DNA-5716">DNA-5716</a> — Fix dim_partner_relationships intervals</li>
+    <li data-uuid="b0eaf222-7127-4b17-abd5-355f5d8f7269"><a href="https://jira.atl.workiva.net/browse/DNA-5985">DNA-5985</a> — Add AWS partnership tracking fields to opportunity reporting and OBTs for dashboard consumption</li>
+    <li data-uuid="a03f3e30-9856-4571-8ef0-d5e56f06e29e"><a href="https://jira.atl.workiva.net/browse/DNA-6526">DNA-6526</a> — Propensity Data Ingestion</li>
+    <li data-uuid="4cf7a5f4-3e2b-4041-b2e0-5e97d01ee820"><a href="https://jira.atl.workiva.net/browse/DNA-6584">DNA-6584</a> — FedRAMP | Recheck Parity for GES pt. 3</li>
+    <li data-uuid="389b6d09-9eea-4e4e-9bed-5c2079aac99e"><a href="https://jira.atl.workiva.net/browse/DNA-6784">DNA-6784</a> — PnC - Create Absences fact table</li>
+    <li data-uuid="954d5bd5-bfbc-4aec-982e-9931c03446ca"><a href="https://jira.atl.workiva.net/browse/DNA-6797">DNA-6797</a> — [MDM / WP1] Identify the actual viewer</li>
+    <li data-uuid="27d1f69f-3d64-4160-94ce-780d22349223"><a href="https://jira.atl.workiva.net/browse/DNA-6798">DNA-6798</a> — [MDM / WP2] Prepare Gong security inputs</li>
+    <li data-uuid="54f53948-a2a4-485c-893b-3faca66cd520"><a href="https://jira.atl.workiva.net/browse/DNA-6799">DNA-6799</a> — [MDM / WP3] Account coverage and management hierarchy</li>
+    <li data-uuid="3739423c-c241-4010-8f8b-72862ac11d36"><a href="https://jira.atl.workiva.net/browse/DNA-6819">DNA-6819</a> — Scope product usage fact tests to the incremental window</li>
+    <li data-uuid="346051aa-aee3-40c3-8dbf-6d1621533842"><a href="https://jira.atl.workiva.net/browse/DNA-6861">DNA-6861</a> — Make user_analytic_events the deduped silver source for the views and the fact</li>
+    <li data-uuid="cc69889e-4730-4746-98fb-9d85a18fb371"><a href="https://jira.atl.workiva.net/browse/DNA-6864">DNA-6864</a> — Refine fct_user_analytics_events</li>
+    <li data-uuid="c6cac082-18d7-47e7-b5d2-91413b5d7179"><a href="https://jira.atl.workiva.net/browse/DNA-6904">DNA-6904</a> — FedRAMP | Link dbt athena to dbt snowflake for iceberg tables for amplitude</li>
+    </ul>
+    <h3><strong>Contact</strong></h3>
+    <ul>
+      <li data-uuid="144e7d6c-f324-4a0a-8728-f7cf01b65d7c">DnA — post questions in <a href="https://workiva.enterprise.slack.com/archives/CDWRCLFPE">#support-data-services</a></li>
+    </ul>
+    <p><br /></p>
+  </div>
