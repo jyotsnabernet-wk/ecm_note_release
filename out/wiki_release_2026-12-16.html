@@ -1,0 +1,185 @@
+<div class="mceContentBody aui-theme-default wiki-content fullsize">
+    <p>
+      Sent on<strong> <time datetime="2026-12-14" />&nbsp;</strong>
+    </p>
+    <h2><strong>Release Notification</strong></h2>
+    <h3>FedRAMP cutover and pipeline reliability, constant currency ARR bridges, expanded feature usage events, OpenFlow POC prep</h3>
+    <h3><strong>What is happening</strong></h3>
+    <p>This week's DnA release covers the following Analytics Engineering stories.</p>
+    <ul>
+      <li data-uuid="905532d7-1be2-46c8-9371-ce8ec7bf8085">
+        <strong>FedRAMP — production cutover to replacement tables</strong>
+        <ul>
+          <li data-uuid="f9d14d22-de6a-4e9f-98b9-0626d9197544">
+            Direct replacements of existing Workiva and WDesk Classic table references were completed in dbt, with basic QA in personal development schemas focused on code compiling rather than repeated parity checks.
+          </li>
+          <li data-uuid="6ef6ad9b-07a0-4b3d-9a98-ac141f14a148">
+            Workiva parts 1 and 3 and WDesk Classic part 4 are closed, while WDesk Classic part 2 remains in progress.
+          </li>
+          <li data-uuid="4690b53a-995c-4f20-ae71-55acdcafd4e8">
+            (<a href="https://jira.atl.workiva.net/browse/DNA-6831">DNA-6831</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6989">DNA-6989</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6580">DNA-6580</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6437">DNA-6437</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="04482250-11e1-4485-ab2a-1583f7ba4e74">
+        <strong>FedRAMP — pipeline reliability and data protection</strong>
+        <ul>
+          <li data-uuid="73b55de8-0693-4aaa-9aa8-dd639b57cd7c">
+            The Amplitude hourly run was falling behind because the lookback window re-read too much data. The approach was reworked to optimize file compaction, hourly writes and lookback management for late-arriving data, so <strong>Amplitude events</strong> and <strong>merged ids</strong> keep up with load.
+          </li>
+          <li data-uuid="a4e81603-07ed-43ab-a9aa-a6a4720ba982">
+            The broken <u><strong>post_run_maintenance</strong></u> macro was fixed so it works for every model that references it, restoring successful daily runs and historical cleanup.
+          </li>
+          <li data-uuid="202456cb-f38d-4915-af2e-59e048f8e63f">
+            A history backup of user analytic data to S3 for 09/2026 through 12/2026 is still in progress.
+          </li>
+          <li data-uuid="16f23a2a-dde4-4a52-918a-568cc9b8e018">
+            (<a href="https://jira.atl.workiva.net/browse/DNA-6971">DNA-6971</a> / <a href="https://jira.atl.workiva.net/browse/DNA-7006">DNA-7006</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6959">DNA-6959</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="ebd587dd-a8df-4b9b-8d94-4cbcece956d0">
+        <strong>Finance — constant currency ARR bridges</strong>
+        <ul>
+          <li data-uuid="3e6c65f2-0373-4e5a-82b6-0eafdf786c0a">
+            The existing historical rate bridge is kept, and two new bridge views were added that revalue current ARR at an older FX rate.
+          </li>
+          <li data-uuid="37e56458-d14b-470c-a25a-73e9e54a7248">
+            <u><strong>fct_subscriptions_effective_daily</strong></u> gains <u><strong>prior_quarter_rate_arr_usd</strong></u> and <u><strong>prior_year_quarter_rate_arr_usd</strong></u>, which divide local ARR by the FX rate on the last day of the prior quarter and the prior-year quarter. The gap versus reported ending ARR is the <strong>FX impact</strong>.
+          </li>
+          <li data-uuid="a75ed957-a6cc-4941-a6cc-378be1ecc447">
+            (<a href="https://jira.atl.workiva.net/browse/DNA-6952">DNA-6952</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="f5bdcdc9-b2a1-4c52-a112-95e321b34e12">
+        <strong>Finance — restricted schema for customer and ARR models</strong>
+        <ul>
+          <li data-uuid="efad7a8a-0b72-4d94-8b69-e90cba1cb1e6">
+            Customer and ARR reporting models, about 25 in total, are being moved into a new restricted Snowflake schema, <u><strong>marts_restricted</strong></u>.
+          </li>
+          <li data-uuid="17bf5d43-8c98-4af4-9b7a-29a1ff442353">
+            The boundary is everything downstream of <u><strong>fct_subscriptions_effective_daily</strong></u>, including that model. This work is still in progress.
+          </li>
+          <li data-uuid="a23780f8-f4ef-43ae-a15e-b58652f8e164">
+            (<a href="https://jira.atl.workiva.net/browse/DNA-7005">DNA-7005</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="86da4d71-4516-4e71-8f95-be59d2fc411b">
+        <strong>Product analytics — additional feature events for PUR</strong>
+        <ul>
+          <li data-uuid="156a8894-5dc1-452a-af4c-a6c3e2d0eb5c">
+            23 event_feature values that exist in <u><strong>fct_feature_usage_daily</strong></u> but had no matching feature_event_name in <u><strong>fct_feature_events</strong></u> were added.
+          </li>
+          <li data-uuid="f0ad6639-516b-4e6f-bc4a-ecd64722139a">
+            This lets gold eventually replace the BI analytic usage models for the PUR report migration.
+          </li>
+          <li data-uuid="849144f7-09c2-4ecb-ac7d-c79b61c9a8cc">
+            (<a href="https://jira.atl.workiva.net/browse/DNA-6796">DNA-6796</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="55b8c354-e59e-4947-956e-083a543450fe">
+        <strong>Snowflake OpenFlow — POC preparation</strong>
+        <ul>
+          <li data-uuid="a33268ac-37e8-40bf-bea1-4a3d15dcd5de">
+            Prerequisites for the OpenFlow working session were documented, including the status of the OpenFlow environment and the privileges needed to create a deployment.
+          </li>
+          <li data-uuid="e0dfb781-d3be-43a9-bf0b-a1febc1310b1">
+            (<a href="https://jira.atl.workiva.net/browse/DNA-6228">DNA-6228</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="7a66d026-546b-4902-8e5b-863f6b7bcb40">
+        <strong>Sales and GTM — forecast, bookings and LaunchDarkly data (in progress)</strong>
+        <ul>
+          <li data-uuid="35d6f7b3-588a-48c4-b00f-beef4fb52351">
+            <u><strong>FCT_FORECAST_HISTORY</strong></u> is being updated to refresh on Wednesdays and Thursdays at 5pm Central, with additional Account Owner fields.
+          </li>
+          <li data-uuid="2ee9c691-139b-4d72-aeee-519ccad75aed">
+            New models to compare bookings are being built, because <u><strong>obt_bookings</strong></u> reflects the latest Salesforce status and reported numbers drift over time.
+          </li>
+          <li data-uuid="076ef88a-7c14-4712-a5c6-aa1b633ad845">
+            LaunchDarkly feature flag data is being extended to expose the workspaces and orgs each flag applies to, by environment.
+          </li>
+          <li data-uuid="ffa2499b-fcff-493c-84d3-08f0cad73abf">
+            (<a href="https://jira.atl.workiva.net/browse/DNA-6346">DNA-6346</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6463">DNA-6463</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6894">DNA-6894</a>)
+          </li>
+        </ul>
+      </li>
+      <li data-uuid="55e2b15d-653b-47f1-8606-249c9d6ab995">
+        <strong>Platform and ingestion — planning and enablement (in progress)</strong>
+        <ul>
+          <li data-uuid="826f67bb-60a7-483f-af74-7cb6269298e4">
+            Overlord sources are being classified as standardized or custom, with FedRAMP-regulated sources flagged to drive the migration wave plan.
+          </li>
+          <li data-uuid="55c23ae9-9d8d-40f1-b72e-049b1913492d">
+            The current Fivetran license, connectors and spare capacity are being assessed, along with the MAR cost model.
+          </li>
+          <li data-uuid="71fd862c-fdde-449b-91d1-0ad075a1d850">
+            Zendesk article ingestion is being extended to include engagement fields such as views, comments, subscriptions and upvotes.
+          </li>
+          <li data-uuid="fe40956b-3740-4050-ac5b-5a8316bded02">
+            Signals and Actions are being defined for the <u><strong>sv_support_ticket</strong></u> semantic view for Snowflake Cortex Analyst.
+          </li>
+          <li data-uuid="19d08cc4-0948-4ae1-afce-6a83976d2c1f">
+            (<a href="https://jira.atl.workiva.net/browse/DNA-6053">DNA-6053</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6056">DNA-6056</a> / <a href="https://jira.atl.workiva.net/browse/DNA-5171">DNA-5171</a> / <a href="https://jira.atl.workiva.net/browse/DNA-6249">DNA-6249</a>)
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h3><strong>Why it is happening</strong></h3>
+    <p><strong>Compliance and reliability</strong></p>
+    <ul>
+      <li data-uuid="a17c2ac9-cbb6-482c-aa68-44218fb86440">FedRAMP cutover work replaces legacy table references so production models run against the compliant environment.</li>
+      <li data-uuid="71ae372f-312f-45f6-8316-2d5e61ddc957">Fixing the maintenance macro and optimizing Amplitude late-arriving data handling keeps daily and hourly runs on schedule.</li>
+    </ul>
+    <p><strong>Business reporting</strong></p>
+    <ul>
+      <li data-uuid="99bbfe2e-1fe0-4636-a654-3932c8f44e29">Constant currency ARR bridges let Finance separate FX impact from underlying ARR growth.</li>
+      <li data-uuid="54b6b3ce-e80c-4949-8286-fcb0c48be7c1">Added feature events let gold models replace the BI analytic usage models for PUR reporting.</li>
+      <li data-uuid="41d060f4-ca36-4489-a238-c30d6744763f">Ongoing forecast, bookings and restricted-schema work supports more timely and better governed GTM and customer reporting.</li>
+    </ul>
+    <h3><strong>When it will happen</strong></h3>
+    <p>Deploy on <time datetime="2026-12-16" /></p>
+    <p>Consumers relying on any changed columns should validate and update downstream references within 30 days of the deploy (2026-12-16).</p>
+    <h3><strong>Downstream impact</strong></h3>
+    <ul>
+      <li data-uuid="6679816c-82d0-4dd8-ba10-d7e450ee24fa">Finance and ARR reporting: <u><strong>fct_subscriptions_effective_daily</strong></u> has new <u><strong>prior_quarter_rate_arr_usd</strong></u> and <u><strong>prior_year_quarter_rate_arr_usd</strong></u> columns for constant currency bridges.</li>
+      <li data-uuid="9148215e-13cd-4dfc-9c21-18ea8000ad2e">Product usage reporting: <u><strong>fct_feature_events</strong></u> now includes 23 additional feature_event_name values aligned to <u><strong>fct_feature_usage_daily</strong></u>.</li>
+      <li data-uuid="a9361a1d-aa78-4608-91b1-b8b141b7322c">Amplitude models: the amplitude event and amplitude merged ids models use revised hourly write, compaction and lookback handling for late-arriving data.</li>
+      <li data-uuid="04bc1d48-2623-4e6e-b58f-46ae54de16b2">Daily maintenance: models that reference the <u><strong>post_run_maintenance</strong></u> macro now run it successfully and perform historical cleanup.</li>
+      <li data-uuid="21ae163b-5938-46f3-ae0e-35ee23ddc1c0">Workiva and WDesk Classic models: references in dbt were replaced directly with the new FedRAMP tables, so verify that compiled lineage points at the intended sources.</li>
+    </ul>
+    <h3><strong>Recommended actions</strong></h3>
+    <p>Verify — <u><strong>fct_subscriptions_effective_daily</strong></u> ARR bridge outputs reconcile to reported ending ARR, with the gap equal to the FX impact.</p>
+    <p>Verify — Amplitude hourly runs complete within their window and daily runs that use <u><strong>post_run_maintenance</strong></u> succeed.</p>
+    <p>Verify — <u><strong>fct_feature_events</strong></u> returns the 23 new feature events and Workiva and WDesk Classic models compile and run against the replacement tables.</p>
+    <h3><strong>Links</strong></h3>
+    <ul>
+    <li data-uuid="452abf01-8273-475b-98b5-551c0f15a956"><a href="https://jira.atl.workiva.net/browse/DNA-5171">DNA-5171</a> — Ingest Zendesk Knowledge: Knowledge Base engagement fields</li>
+    <li data-uuid="604f0ab4-5bf4-466a-8d0f-55bfe121de71"><a href="https://jira.atl.workiva.net/browse/DNA-6053">DNA-6053</a> — Classify all sources: standardized vs custom &amp; flag FedRAMP</li>
+    <li data-uuid="59e37baf-9db3-4ef4-9fcd-5935b78188bb"><a href="https://jira.atl.workiva.net/browse/DNA-6056">DNA-6056</a> — Assess current Fivetran entitlement &amp; usage</li>
+    <li data-uuid="3f417716-a798-4999-b95b-749ea7ebd7ec"><a href="https://jira.atl.workiva.net/browse/DNA-6228">DNA-6228</a> — OpenFlow POC Prep</li>
+    <li data-uuid="99618a11-fd50-438c-bb1b-f231806e8e5b"><a href="https://jira.atl.workiva.net/browse/DNA-6249">DNA-6249</a> — Support Semantic View: Signals &amp; Actions</li>
+    <li data-uuid="80b6ab14-d556-4356-9cf6-58f4cf039243"><a href="https://jira.atl.workiva.net/browse/DNA-6346">DNA-6346</a> — Change FCT_FORECAST_HISTORY refresh cadence and add Account Owner field</li>
+    <li data-uuid="c5138ff6-a142-441e-a5e2-4298e8bf8b53"><a href="https://jira.atl.workiva.net/browse/DNA-6437">DNA-6437</a> — FedRAMP | Prod CutOver WDesk Classic Part 2</li>
+    <li data-uuid="b10c6fc7-4016-465c-b7b9-0b04d76e5828"><a href="https://jira.atl.workiva.net/browse/DNA-6463">DNA-6463</a> — Models to compare Bookings</li>
+    <li data-uuid="2f26b595-ae9c-4787-93fa-4298004e7d85"><a href="https://jira.atl.workiva.net/browse/DNA-6580">DNA-6580</a> — FedRAMP | Prod CutOver WDesk Classic Part 4</li>
+    <li data-uuid="ac00f881-28a3-4ed3-ba68-f66d9d949b43"><a href="https://jira.atl.workiva.net/browse/DNA-6796">DNA-6796</a> — Add extra 23 event_feature for PUR report migration</li>
+    <li data-uuid="9708987e-30bf-475a-afb4-90004143b0c3"><a href="https://jira.atl.workiva.net/browse/DNA-6831">DNA-6831</a> — FedRAMP | Prod CutOver Workiva pt 1</li>
+    <li data-uuid="6d84a5c8-35f7-40d8-8458-6e733babf980"><a href="https://jira.atl.workiva.net/browse/DNA-6894">DNA-6894</a> — Expose LaunchDarkly Feature Flag workspace/org data</li>
+    <li data-uuid="319c96e7-85e3-4154-a581-6ca2d0878f0a"><a href="https://jira.atl.workiva.net/browse/DNA-6952">DNA-6952</a> — Add constant currency ARR bridges versus prior quarter and versus the same quarter last year</li>
+    <li data-uuid="3a389426-4ba9-4bb8-974c-3090aeecfdd9"><a href="https://jira.atl.workiva.net/browse/DNA-6959">DNA-6959</a> — FedRAMP | User analytic history backup s3</li>
+    <li data-uuid="6a6caf5a-4fdd-40df-acde-382f73e2d560"><a href="https://jira.atl.workiva.net/browse/DNA-6971">DNA-6971</a> — FedRAMP | amplitude late arriving data</li>
+    <li data-uuid="09298d1b-40fc-4205-af1a-608fbd71952b"><a href="https://jira.atl.workiva.net/browse/DNA-6989">DNA-6989</a> — FedRAMP | Prod CutOver Workiva pt 3</li>
+    <li data-uuid="62ed43e4-2fc3-4c51-82ad-1607647e88a7"><a href="https://jira.atl.workiva.net/browse/DNA-7005">DNA-7005</a> — Move the customers models to a new [restricted] schema</li>
+    <li data-uuid="e6097579-e1e6-4778-8591-ec6a9597040a"><a href="https://jira.atl.workiva.net/browse/DNA-7006">DNA-7006</a> — FedRAMP | fix broken macro</li>
+    </ul>
+    <h3><strong>Contact</strong></h3>
+    <ul>
+      <li data-uuid="be780a9e-64c8-47f8-85f6-6545c46d5245">DnA — post questions in <a href="https://workiva.enterprise.slack.com/archives/CDWRCLFPE">#support-data-services</a></li>
+    </ul>
+    <p><br /></p>
+  </div>
